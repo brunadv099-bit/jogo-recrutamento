@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>O jogo do funil — da vaga aberta ao “parabéns”</title>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Space+Grotesk:wght@500;700&family=VT323&display=swap" rel="stylesheet">
+<style>
+:root{--blue:#2340ff;--lime:#c6f432;--pink:#ff5cb5;--chrome:#c9cdd6;--paper:#f7f7f3;--ink:#0a0a1f;--bg:#2340ff;--win:#f7f7f3;--fg:#0a0a1f;--ln:#ffffff2e;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0d0f2b;--win:#171a44;--fg:#f7f7f3;--ln:#ffffff18}}
+:root[data-theme="dark"]{--bg:#0d0f2b;--win:#171a44;--fg:#f7f7f3;--ln:#ffffff18}
+html{scroll-padding-top:env(safe-area-inset-top,0px);height:100%}
+*{box-sizing:border-box}
+body{margin:0;min-height:100%;background:var(--bg);background-image:linear-gradient(var(--ln) 1px,transparent 1px),linear-gradient(90deg,var(--ln) 1px,transparent 1px);background-size:44px 44px;color:var(--fg);font:500 17px/1.5 "Space Grotesk",system-ui,sans-serif;display:flex;justify-content:center;align-items:flex-start;padding:18px 14px 40px}
+.app{width:100%;max-width:560px}
+.band{background:var(--paper);color:var(--ink);border:3px solid var(--ink);height:30px;position:relative;margin-bottom:16px;overflow:hidden}
+.band i{position:absolute;inset:0 auto 0 0;background:var(--lime);width:0;transition:width .5s}
+.band span{position:relative;font:700 15px/24px "VT323",monospace;font-size:20px;padding-left:10px;color:var(--ink)}
+.win{background:var(--win);border:3px solid var(--ink);box-shadow:7px 7px 0 var(--ink);color:var(--fg)}
+.tb{background:var(--blue);color:#fff;font:22px/1 "VT323",monospace;display:flex;justify-content:space-between;align-items:center;padding:6px 10px;border-bottom:3px solid var(--ink)}
+.tb i{display:flex;gap:5px}.tb i b{width:14px;height:14px;background:var(--paper);border:2px solid var(--ink)}
+.bd{padding:22px 20px 24px}
+h1,h2{font:400 clamp(27px,7vw,38px)/1.05 "Archivo Black","Arial Black",sans-serif;letter-spacing:-.02em;margin:0 0 14px}
+mark{background:var(--lime);color:var(--ink);padding:0 6px}
+p{margin:0 0 14px}
+.chip{display:inline-block;background:var(--lime);color:var(--ink);border:3px solid var(--ink);font:700 14px "VT323",monospace;font-size:19px;padding:0 10px;margin-bottom:14px}
+.btn{display:block;width:100%;text-align:left;font:700 16px/1.35 "Space Grotesk",sans-serif;background:var(--paper);color:var(--ink);border:3px solid var(--ink);box-shadow:4px 4px 0 var(--ink);padding:13px 14px;margin:0 0 14px;cursor:pointer;transition:transform .08s,background .15s}
+.btn:hover{background:var(--lime)}
+.btn:active{transform:translate(3px,3px);box-shadow:1px 1px 0 var(--ink)}
+.btn:focus-visible{outline:4px solid var(--pink);outline-offset:3px}
+.btn b{font-family:"Archivo Black",sans-serif;font-weight:400;margin-right:8px;color:var(--blue)}
+.btn[disabled]{cursor:default;opacity:.55;transform:none;box-shadow:4px 4px 0 var(--ink)}
+.btn.sel{opacity:1;background:var(--lime)}
+.go{background:var(--pink);text-align:center;font-family:"Archivo Black",sans-serif;font-weight:400;font-size:18px}
+.go:hover{background:var(--lime)}
+.fb{border:3px solid var(--ink);padding:14px;margin:4px 0 16px;color:var(--ink);background:var(--paper);animation:pop .25s}
+.fb.best{background:var(--lime)}.fb.mid{background:#ffd6ec}.fb.bad{background:var(--pink)}
+.fb strong{font:400 20px "Archivo Black",sans-serif;display:block;margin-bottom:4px}
+@keyframes pop{from{transform:scale(.96);opacity:0}to{transform:none;opacity:1}}
+.path{display:flex;align-items:center;gap:4px;margin:0 0 18px}
+.path span{flex:1;white-space:nowrap;height:26px;border:3px solid var(--ink);background:var(--paper);color:var(--ink);font:19px/20px "VT323",monospace;text-align:center}
+.path span.on{background:var(--blue);color:#fff}.path span.dn{background:var(--lime)}
+.path span.fx{background:var(--chrome)}
+.xp{font:22px "VT323",monospace;margin:0 0 14px;display:flex;justify-content:space-between}
+.big{font:400 64px/1 "Archivo Black",sans-serif;color:var(--blue);margin:0 0 6px}
+.dark-fix{color:var(--fg)}
+footer{margin-top:22px;text-align:center;font:20px "VT323",monospace;color:#fff}
+.sp{position:fixed;font-size:26px;color:var(--chrome);text-shadow:2px 2px 0 var(--ink);pointer-events:none;z-index:-1}
+.hid{display:none}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="sp" style="left:5%;top:14%">✦</div><div class="sp" style="right:7%;top:36%;font-size:20px">✦</div><div class="sp" style="left:8%;bottom:12%;font-size:20px">✦</div>
+<main class="app">
+  <div class="band" aria-hidden="true"><i id="bar"></i><span id="bl">press start</span></div>
+  <div class="win">
+    <div class="tb"><span id="tt">jogo_do_funil.exe</span><i><b></b><b></b><b></b></i></div>
+    <div class="bd" id="bd" aria-live="polite"></div>
+  </div>
+  <footer>criado por Bruna Vasconcelos · RH</footer>
+</main>
+<script>
+var L=[
+{n:'Alinhamento com o gestor',s:'O gestor pede 8 requisitos obrigatórios e quer alguém para ontem. O que você faz?',o:[
+ ['Abro a vaga do jeito que veio.',0,'bad','Funil estreito','Pouca gente cumpre os 8 requisitos e o prazo estoura.'],
+ ['Separo o essencial do desejável e alinho prazo e perfil.',25,'best','Funil saudável','Requisitos revisados abrem a vaga para mais gente qualificada.'],
+ ['Corto requisitos sem avisar o gestor.',10,'mid','Mais volume, menos confiança','As entrevistas desalinham e o gestor se surpreende no meio do processo.']]},
+{n:'Hunting e fontes',s:'A vaga está no ar há uma semana e as candidaturas não chegam com o perfil. E agora?',o:[
+ ['Espero mais uma semana.',0,'bad','Vaga parada','Organização não é frescura: é o que impede a vaga de morrer na gaveta.'],
+ ['Busco perfis ativamente e peço indicações, além de manter a vaga publicada.',25,'best','Três fontes, mais chance','Publicação, hunting e indicação trazem perfis diferentes.'],
+ ['Republico em mais portais.',10,'mid','Mais do mesmo','Mais volume, mas a mesma fonte tende a trazer o mesmo tipo de perfil.']]},
+{n:'Triagem e SLA',s:'Imagine 200 candidaturas e só 12 avançando. E as outras 188 pessoas?',o:[
+ ['Silêncio. Não tenho tempo.',0,'bad','Candidato some do funil','Quem fica sem resposta lembra, e comenta.'],
+ ['Dou retorno a todos dentro do SLA, inclusive o negativo.',25,'best','Boa experiência','Candidato que recebe retorno, mesmo negativo, fala bem da empresa.'],
+ ['Respondo só quem chegou às entrevistas.',10,'mid','Menos trabalho, menos confiança','Muita gente fica sem saber o que aconteceu.']]},
+{n:'Entrevistas',s:'Três finalistas e dois entrevistadores. Como decidir?',o:[
+ ['Cada um pergunta o que quiser e vale a impressão.',0,'bad','O viés decide','Sem critério comum, a decisão vira sensação.'],
+ ['Roteiro estruturado, mesmos critérios e nota por competência.',25,'best','Mesma régua para todos','Comparar pessoas com o mesmo critério melhora a decisão e reduz viés.'],
+ ['Foco só na entrevista técnica.',10,'mid','Metade da história','Técnica importa, mas comportamento e cultura também contam.']]}];
+var bd=document.getElementById('bd'),bar=document.getElementById('bar'),bl=document.getElementById('bl'),tt=document.getElementById('tt');
+var sc=0,i=0;
+function path(a){var t=['início','1','2','3','4','fim'],h='<div class="path" aria-hidden="true">';t.forEach(function(x,k){var c=(k===0||k===5)?'fx':(k<=a?(k<a?'dn':'on'):'');h+='<span class="'+c+'">'+x+'</span>'});return h+'</div>'}
+function setBar(p,l){bar.style.width=p+'%';bl.textContent=l}
+function start(){sc=0;i=0;tt.textContent='jogo_do_funil.exe';setBar(0,'press start');
+bd.innerHTML='<span class="chip">BASTIDORES · NOVO JOGO</span><h1>Entre a vaga abrir e o <mark>“parabéns”</mark></h1><p>O candidato só vê o começo e o fim do processo. O meio é onde mora a diferença.</p><p>Aqui você joga o meio: 4 fases, 4 decisões. Cada escolha muda o seu funil.</p><button class="btn go" id="st" type="button">▶ PRESS START</button>';
+document.getElementById('st').onclick=function(){lvl()}}
+function lvl(){var f=L[i];tt.textContent='fase_'+(i+1)+'.exe';setBar(Math.round(i/4*100),'fase '+(i+1)+' de 4 · '+sc+' XP');
+var h=path(i+1)+'<span class="chip">FASE '+(i+1)+' · '+f.n.toUpperCase()+'</span><h2>'+f.s+'</h2>';
+f.o.forEach(function(o,k){h+='<button class="btn" type="button" data-k="'+k+'"><b>'+'ABC'[k]+'</b>'+o[0]+'</button>'});
+bd.innerHTML=h+'<div id="fbk"></div>';
+[].forEach.call(bd.querySelectorAll('.btn'),function(b){b.onclick=function(){pick(+b.dataset.k)}})}
+function pick(k){var o=L[i].o[k];sc+=o[1];
+[].forEach.call(bd.querySelectorAll('.btn'),function(b){b.disabled=true;if(+b.dataset.k===k)b.classList.add('sel')});
+setBar(Math.round((i+1)/4*100),'fase '+(i+1)+' de 4 · '+sc+' XP');
+var last=i===3;
+document.getElementById('fbk').innerHTML='<div class="fb '+o[2]+'" role="status"><strong>'+(o[1]?'+'+o[1]+' XP · ':'+0 XP · ')+o[3]+'</strong>'+o[4]+'</div><button class="btn go" id="nx" type="button">'+(last?'VER MEU RESULTADO ▶':'PRÓXIMA FASE ▶')+'</button>';
+var n=document.getElementById('nx');n.focus();n.onclick=function(){i++;last?end():lvl()}}
+function end(){tt.textContent='parabens.exe';setBar(100,'fase final · '+sc+' XP');
+var r=sc>=100?['Lenda do funil','“Parabéns, você foi aprovado!” e foi por mérito do processo.']:sc>=70?['Sênior do funil','Você levou a vaga até o “parabéns” com poucas pedras no caminho.']:sc>=40?['Pleno do funil','O funil funcionou, mas dá para melhorar nas decisões do meio.']:['Trainee do funil','O candidato chegou ao “parabéns” por sorte. Volte às fases e tente de novo.'];
+bd.innerHTML=path(5)+'<span class="chip">FIM DE JOGO</span><p class="big">'+sc+'/100</p><h2>'+r[0]+'</h2><p>'+r[1]+'</p><p>O candidato só vê a vaga abrir e o “parabéns”. Você acabou de jogar o meio.</p><button class="btn go" id="cp" type="button">COPIAR MEU RESULTADO</button><button class="btn" id="ag" type="button">↻ Jogar de novo</button>';
+document.getElementById('ag').onclick=start;
+document.getElementById('cp').onclick=function(){var b=this,t='Fiz '+sc+'/100 no jogo do funil de recrutamento: '+r[0]+'. Joga você também: '+location.href.split('#')[0];
+try{navigator.clipboard.writeText(t).then(function(){b.textContent='COPIADO ✓'},function(){b.textContent='SELECIONE E COPIE'})}catch(e){b.textContent='SELECIONE E COPIE'}}}
+start();
+</script>
+</body>
+</html>
